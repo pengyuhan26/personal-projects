@@ -1,0 +1,256 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="澄盘 · A 股自选" WindowStyle="None" ResizeMode="CanResize" Width="1010" Height="680" MinWidth="910" MinHeight="608" WindowStartupLocation="CenterScreen" Background="Transparent" Foreground="#172540" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="10,5"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#495F7C"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" CornerRadius="9">
+     <Border Name="hov" Padding="{TemplateBinding Padding}" CornerRadius="9" Background="Transparent">
+      <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+     </Border>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hov" Property="Background" Value="#16436CED"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="hov" Property="Background" Value="#28436CED"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="Width" Value="32"/><Setter Property="Height" Value="32"/><Setter Property="Padding" Value="0"/>
+  </Style>
+  <Style x:Key="glass" TargetType="Border">
+   <Setter Property="CornerRadius" Value="21"/><Setter Property="BorderBrush" Value="#ECFFFFFF"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Background" Value="#B8FFFFFF"/>
+  </Style>
+  <Style x:Key="note" TargetType="TextBlock"><Setter Property="Foreground" Value="#657890"/><Setter Property="FontSize" Value="12"/></Style>
+ </Window.Resources>
+ <Grid Name="Root">
+  <Grid Name="Wash" IsHitTestVisible="False">
+   <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Offset="0" Color="#D2EAFE"/><GradientStop Offset=".51" Color="#EEF1FC"/><GradientStop Offset="1" Color="#D7E2FF"/>
+   </LinearGradientBrush></Grid.Background>
+   <Rectangle><Rectangle.Fill><RadialGradientBrush Center=".9,0" GradientOrigin=".9,0" RadiusX=".6" RadiusY=".63"><GradientStop Color="#BDC1FC" Offset="0"/><GradientStop Color="#00C7B4FE" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
+   <Rectangle><Rectangle.Fill><RadialGradientBrush Center="0,1" GradientOrigin="0,1" RadiusX=".57" RadiusY=".68"><GradientStop Color="#9EE3ED" Offset="0"/><GradientStop Color="#0085E8E9" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
+  </Grid>
+  <Grid Name="Shell" Margin="20,0,20,0">
+   <Grid.RowDefinitions><RowDefinition Name="HeaderHeight" Height="74"/><RowDefinition/><RowDefinition Height="36"/></Grid.RowDefinitions>
+   <Grid Name="Header" Background="Transparent">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Image Name="Logo" Height="35" Width="35"/>
+     <TextBlock Text="澄盘" Margin="10,0,0,0" FontWeight="Bold" FontSize="21" VerticalAlignment="Center"/>
+     <Border Name="MarketTag" Background="#81FFFFFF" CornerRadius="7" Margin="12,0,0,0" Padding="8,3" VerticalAlignment="Center"><TextBlock Text="A 股" FontSize="12" Foreground="#40587A" FontWeight="SemiBold"/></Border>
+     <Border Name="Pages" Background="#70FFFFFF" Margin="12,0,0,0" VerticalAlignment="Center" CornerRadius="12" Padding="3">
+      <StackPanel Orientation="Horizontal">
+       <Button Name="QuotesTab" Content="自选行情" Background="White" Foreground="#365FE8" Padding="10,6"/>
+       <Button Name="ScreenTab" Content="AI 选股" Padding="10,6"/>
+       <Button Name="DailyTab" Content="收盘观察" Padding="10,6"/>
+       <Button Name="BookTab" Content="持仓与模拟" Padding="10,6"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Border Name="StatusBox" Background="#88FFFFFF" CornerRadius="16" Padding="13,6" Margin="0,0,14,0">
+      <StackPanel Orientation="Horizontal"><Ellipse Name="Lamp" Width="7" Height="7" Fill="#8695AA" Margin="0,1,8,0"/><TextBlock Name="State" Foreground="#344B6B" FontSize="12.5" Text="正在连接"/></StackPanel>
+     </Border>
+     <Button Style="{StaticResource icon}" Name="Pin" Content="&#xE718;" ToolTip="窗口置顶"/>
+     <Button Style="{StaticResource icon}" Name="Mini" Content="&#xEE49;" ToolTip="切换悬浮窗"/>
+     <Button Style="{StaticResource icon}" Name="Settings" Content="&#xE713;" ToolTip="显示与刷新"/>
+     <Rectangle Width="1" Height="15" Fill="#33436183" Margin="7,0"/>
+     <Button Style="{StaticResource icon}" Name="Minimize" Content="&#xE921;" ToolTip="最小化" FontSize="12"/>
+     <Button Style="{StaticResource icon}" Name="Quit" Content="&#xE8BB;" ToolTip="关闭" FontSize="13"/>
+    </StackPanel>
+   </Grid>
+   <Grid Grid.Row="1" Name="QuotesPage">
+    <Grid.ColumnDefinitions><ColumnDefinition Name="Sidebar" Width="310"/><ColumnDefinition Name="MainColumn"/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource glass}" Background="#94FFFFFF" Name="LeftPanel" Padding="12,12,12,6">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Grid Name="LeftTitle" Margin="7,3,2,12">
+       <StackPanel Orientation="Horizontal"><TextBlock Text="我的自选" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock Name="Count" Margin="9,3,0,0" VerticalAlignment="Center" Foreground="#607791"/></StackPanel>
+       <Button Name="Edit" HorizontalAlignment="Right" Content="编辑" FontSize="13" Foreground="#385CDF"/>
+      </Grid>
+      <Border Background="#BFFFFFFF" Grid.Row="1" CornerRadius="10" Height="36" Margin="3,0,3,8">
+       <Grid>
+        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="11,0" Foreground="#607591" VerticalAlignment="Center"/>
+        <TextBlock Name="Hint" Text="搜索名称、拼音或代码" Margin="35,0,0,0" Style="{StaticResource note}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+        <TextBox Name="Query" BorderThickness="0" Background="Transparent" Margin="33,0,32,0" FontSize="13" VerticalContentAlignment="Center" MaxLength="22" Foreground="#172540"/>
+        <Button Name="Clear" HorizontalAlignment="Right" Style="{StaticResource icon}" Content="&#xE711;" FontSize="11" Visibility="Collapsed"/>
+       </Grid>
+      </Border>
+      <Grid Grid.Row="2" Margin="12,4,14,9" Name="Columns">
+       <TextBlock Text="股票" Style="{StaticResource note}"/>
+       <TextBlock Text="最新价" HorizontalAlignment="Right" Margin="0,0,84,0" Style="{StaticResource note}"/>
+       <TextBlock Name="Pct" Text="涨跌幅" HorizontalAlignment="Right" Style="{StaticResource note}"/>
+      </Grid>
+      <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Rows"/></ScrollViewer>
+     </Grid>
+    </Border>
+    <Border Grid.Column="1" Name="Detail" Style="{StaticResource glass}" Margin="16,0,0,0" Padding="26,21,26,19">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal">
+       <TextBlock Name="Company" FontSize="23" FontWeight="SemiBold" Text="选择股票"/>
+       <Border CornerRadius="6" Background="#E3EAFE" Margin="12,0,0,0" VerticalAlignment="Center" Padding="7,3"><TextBlock Name="Code" FontSize="12" Foreground="#3F5BBC" FontWeight="SemiBold"/></Border>
+      </StackPanel>
+      <TextBlock Name="Stamp" Style="{StaticResource note}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,3,0,0">
+       <TextBlock Name="Price" Text="—" FontSize="43" FontWeight="SemiBold"/>
+       <TextBlock Name="Delta" VerticalAlignment="Bottom" Margin="15,0,0,9" FontSize="18" FontWeight="SemiBold"/>
+      </StackPanel>
+      <Grid Grid.Row="2" Margin="0,16,0,8">
+       <Border Background="#BCE2E9F6" HorizontalAlignment="Left" CornerRadius="10" Padding="3"><StackPanel Name="Periods" Orientation="Horizontal"/></Border>
+       <TextBlock Name="ChartInfo" Style="{StaticResource note}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+      </Grid>
+      <Canvas Grid.Row="3" Name="Plot" Background="Transparent" Margin="0,3,0,0" ClipToBounds="True"/>
+      <Border Grid.Row="4" Height="1" Background="#1E4A628D" Margin="0,12,0,14"/>
+      <UniformGrid Grid.Row="5" Name="Facts" Rows="2" Columns="3"/>
+     </Grid>
+    </Border>
+   </Grid>
+   <Grid Grid.Row="1" Name="Research" Visibility="Collapsed">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid Margin="5,1,5,16">
+     <StackPanel>
+      <TextBlock Name="ScanTitle" Text="AI 选股" FontSize="23" FontWeight="SemiBold"/>
+      <TextBlock Name="ScanNote" Margin="0,5,0,0" Foreground="#495E7F" FontSize="13"/>
+     </StackPanel>
+     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button Name="Review" Content="历史检验" Margin="0,0,10,0" Background="#BCFFFFFF" Foreground="#365FE8" Padding="16,9"/>
+      <Button Name="Scan" Content="重新分析" Background="#3A60E9" Foreground="White" Padding="18,9"/>
+     </StackPanel>
+    </Grid>
+    <Grid Grid.Row="1" Name="Results" Visibility="Collapsed">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="47*"/><ColumnDefinition Width="53*"/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource glass}" Padding="12,14,12,9" Margin="0,0,8,0">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+       <StackPanel Name="Filters" Orientation="Horizontal" Margin="3,0,0,12"/>
+       <Grid Grid.Row="1" Margin="11,0,16,8">
+        <TextBlock Style="{StaticResource note}" Text="排名       股票"/>
+        <TextBlock Style="{StaticResource note}" Text="5 日涨跌" HorizontalAlignment="Right" Margin="0,0,90,0"/>
+        <TextBlock Style="{StaticResource note}" Text="20 日涨跌" HorizontalAlignment="Right"/>
+       </Grid>
+       <ScrollViewer Name="StockScroll" Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Name="RankRows"/>
+       </ScrollViewer>
+      </Grid>
+     </Border>
+     <Border Style="{StaticResource glass}" Grid.Column="1" Padding="20,16" Margin="8,0,0,0">
+      <ScrollViewer Name="ProfileScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel Name="Profile"/>
+      </ScrollViewer>
+     </Border>
+    </Grid>
+    <Border Grid.Row="1" Name="WorkBox" Style="{StaticResource glass}">
+     <StackPanel Width="490" VerticalAlignment="Center">
+      <TextBlock Name="WorkTitle" TextAlignment="Center" FontWeight="SemiBold" FontSize="21" TextWrapping="Wrap"/>
+      <ProgressBar Name="Progress" Height="6" Width="320" Foreground="#5278FF" Background="#D8E4FA" BorderThickness="0" Margin="0,23,0,0"/>
+      <TextBlock Name="WorkHint" TextAlignment="Center" TextWrapping="Wrap" Foreground="#506589" Margin="0,15,0,0"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+   <Grid Grid.Row="1" Name="DailyPage" Visibility="Collapsed">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="228"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource glass}" Padding="13,18,13,12" Background="#9AFFFFFF">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Top" Margin="5,0,4,13">
+       <TextBlock Text="A 股观察" FontSize="21" FontWeight="SemiBold"/>
+       <TextBlock Text="沪深收盘研究   ·   未来 1–2 周" Style="{StaticResource note}" Margin="0,5,0,0"/>
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Bottom">
+       <TextBlock Name="DailyHint" TextWrapping="Wrap" Style="{StaticResource note}" LineHeight="18" Margin="6,10,4,8"/>
+       <Button Name="DailyReload" Content="刷新收盘数据" Background="#B8FFFFFF" Foreground="#365FE8" Padding="10,8"/>
+      </StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Days"/></ScrollViewer>
+     </DockPanel>
+    </Border>
+    <Border Grid.Column="1" Style="{StaticResource glass}" Margin="15,0,0,0" Padding="22,17,16,17">
+     <DockPanel>
+      <Grid DockPanel.Dock="Top" Margin="0,0,6,13">
+       <TextBlock Name="DailyDate" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Button Name="WideTab" Content="综合榜" Padding="9,7"/>
+        <Button Name="BriefTab" Content="新闻政策" Padding="9,7"/>
+        <Button Name="Editorial" Content="观察日报" Padding="9,7"/>
+        <Button Name="Numerical" Content="量化快照" Padding="9,7"/>
+        <Button Name="TrackTab" Content="表现跟踪" Padding="9,7"/>
+       </StackPanel>
+      </Grid>
+      <ScrollViewer Name="DailyScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel Name="DailyBody" Margin="0,0,10,4"/>
+      </ScrollViewer>
+     </DockPanel>
+    </Border>
+   </Grid>
+   <TextBlock Name="DailyFoot" Grid.Row="2" Margin="5,0" Foreground="#455D81" FontSize="12" VerticalAlignment="Center" Visibility="Collapsed"/>
+   <Grid Grid.Row="1" Name="BookPage" Visibility="Collapsed">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid Margin="5,0,5,14">
+     <StackPanel>
+      <TextBlock Name="BookTitle" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock Name="BookNote" Margin="0,6,0,0" Foreground="#465C77" FontSize="12.5" TextTrimming="CharacterEllipsis" MaxWidth="530" HorizontalAlignment="Left"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+      <Button Name="BookAlt" Padding="12,9" Background="#ACFFFFFF" Margin="0,0,9,0"/>
+      <Button Name="BookRun" Padding="15,9" Background="#385FE7" Foreground="White"/>
+     </StackPanel>
+    </Grid>
+    <Border Grid.Row="1" Style="{StaticResource glass}" Padding="22,13" Margin="0,0,0,14">
+     <UniformGrid Columns="4" Rows="1" Name="Summary"/>
+    </Border>
+    <Grid Grid.Row="2">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="280"/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource glass}" Margin="0,0,14,0" Padding="15,14">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+        <Button Name="SimTab" Content="模拟持仓" Padding="13,7"/>
+        <Button Name="LogTab" Content="模拟记录" Padding="13,7"/>
+        <Button Name="FileTab" Content="华泰持仓文件" Padding="13,7"/>
+       </StackPanel>
+       <ScrollViewer Name="BookScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><StackPanel Name="BookRows"/></ScrollViewer>
+      </DockPanel>
+     </Border>
+     <Border Grid.Column="1" Style="{StaticResource glass}" Padding="19,17" Background="#9AFFFFFF">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Rules"/></ScrollViewer>
+     </Border>
+    </Grid>
+   </Grid>
+   <TextBlock Name="BookFoot" Grid.Row="2" Margin="5,0" Foreground="#455D81" FontSize="12" VerticalAlignment="Center" Visibility="Collapsed"/>
+   <Grid Grid.Row="2" Name="QuoteFooter" Margin="5,0">
+    <TextBlock Name="Foot" Text="行情连接中…" Style="{StaticResource note}" VerticalAlignment="Center" Foreground="#485F7E"/>
+    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+     <TextBlock Name="Rate" Style="{StaticResource note}" VerticalAlignment="Center" Foreground="#485F7E"/>
+     <Button Name="Refresh" Style="{StaticResource icon}" Content="&#xE72C;" ToolTip="立即刷新" FontSize="13"/>
+    </StackPanel>
+   </Grid>
+   <TextBlock Name="ResearchFoot" Grid.Row="2" Margin="5,0" Foreground="#455D81" FontSize="12" VerticalAlignment="Center" Visibility="Collapsed"/>
+  </Grid>
+  <Grid Name="Audit" Background="#40213761" Visibility="Collapsed">
+   <Border Style="{StaticResource glass}" Background="#FFFAFBFF" Width="635" VerticalAlignment="Center" MaxHeight="560" Padding="24,18">
+    <DockPanel>
+     <Grid DockPanel.Dock="Top" Margin="0,0,0,9">
+      <TextBlock Text="历史检验与样本说明" FontSize="20" FontWeight="SemiBold"/>
+      <Button Name="AuditClose" Content="完成" HorizontalAlignment="Right" Foreground="#365FE8"/>
+     </Grid>
+     <ScrollViewer Name="AuditScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Name="AuditText" Margin="0,0,12,0"/>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Grid Name="Shade" Background="#18213761" Visibility="Collapsed">
+   <Border Style="{StaticResource glass}" HorizontalAlignment="Center" VerticalAlignment="Center" Background="#FCF8FAFF" Width="298" Padding="22">
+    <StackPanel>
+     <Grid><TextBlock Text="显示与刷新" FontSize="18" FontWeight="SemiBold"/><Button Name="Done" HorizontalAlignment="Right" Content="完成" Foreground="#345BED"/></Grid>
+     <TextBlock Text="盘中刷新间隔" Margin="0,16,0,9"/>
+     <StackPanel Name="Intervals" Orientation="Horizontal"/>
+     <TextBlock Text="窗口不透明度" Margin="0,19,0,12"/>
+     <Slider Name="Alpha" Minimum="72" Maximum="100" Value="100" TickFrequency="1" IsSnapToTickEnabled="True"/>
+     <TextBlock Text="腾讯、东方财富及新浪行情可能延迟。&#10;刷新间隔仅用于自选报价。" Style="{StaticResource note}" Margin="0,20,0,0" LineHeight="20"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,15 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'local.wechat.notices'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'local.wechat.notices'
+        minSdk 24
+        targetSdk 35
+        versionCode 8
+        versionName '1.6'
+    }
+}

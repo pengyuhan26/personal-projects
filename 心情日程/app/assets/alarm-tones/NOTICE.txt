@@ -1,0 +1,6 @@
+Alarm sounds from the Android Open Source Project (AOSP).
+Source: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/sounds/
+Alarm_Classic.ogg and Alarm_Buzzer.ogg are from data/sounds/.
+Argon.ogg, Barium.ogg, Neon.ogg and Helium.ogg are from data/sounds/alarms/ogg/.
+The sound files are redistributed unchanged under the Apache License, Version 2.0.
+

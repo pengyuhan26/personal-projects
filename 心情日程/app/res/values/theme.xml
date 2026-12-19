@@ -1,0 +1,16 @@
+<resources>
+    <style name="Journal" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#285C49</item>
+        <item name="android:windowBackground">#F7F7EF</item>
+        <item name="android:alertDialogTheme">@style/JournalDialog</item>
+    </style>
+    <style name="Journal.Editor" parent="Journal">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <style name="JournalDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#285C49</item>
+        <item name="android:textColorPrimary">#243E34</item>
+    </style>
+</resources>
